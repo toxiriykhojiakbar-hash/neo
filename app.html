@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinematica</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet"/>
+</head>
+
+<body class="bg-base-200 min-h-screen">
+
+<div class="container mx-auto p-4 max-w-6xl">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">🎬 Cinematica</h1>
+
+        <button onclick="toggleTheme()" class="btn btn-circle">🌙</button>
+    </div>
+
+    <p id="userInfo" class="mb-4 font-semibold"></p>
+
+    <!-- SEARCH -->
+    <input id="searchInput"
+           type="text"
+           placeholder="🔍 Поиск..."
+           class="input input-bordered w-full mb-4"/>
+
+    <!-- FILTER -->
+    <div class="flex gap-2 mb-4">
+        <button onclick="render('all')" class="btn btn-sm">Все</button>
+        <button onclick="render('movie')" class="btn btn-sm">Фильмы</button>
+        <button onclick="render('anime')" class="btn btn-sm">Аниме</button>
+        <button onclick="render('series')" class="btn btn-sm">Сериалы</button>
+    </div>
+
+    <!-- ✅ ВАЖНО: uploadDiv БЕЗ hidden -->
+    <div id="uploadDiv" class="mb-6 flex gap-2">
+
+        <select id="category" class="select select-bordered">
+            <option value="movie">Фильм</option>
+            <option value="anime">Аниме</option>
+            <option value="series">Сериал</option>
+        </select>
+
+        <!-- КНОПКА -->
+        <label class="btn btn-primary">
+            ➕ Добавить видео
+            <input type="file" id="videoInput" multiple accept="video/*" hidden>
+        </label>
+
+    </div>
+
+    <!-- GRID -->
+    <div id="grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+
+</div>
+
+<!-- PLAYER -->
+<dialog id="modal" class="modal">
+    <div class="modal-box w-full max-w-5xl p-0 bg-black">
+        
+        <video id="player" controls class="w-full h-[70vh]"></video>
+
+        <div class="p-3 flex justify-between text-white">
+            <span id="title"></span>
+
+            <div class="flex gap-2">
+                <button onclick="goFullscreen()" class="btn btn-sm btn-primary">
+                    ⛶
+                </button>
+
+                <button onclick="closeModal()" class="btn btn-sm">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+
+    </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

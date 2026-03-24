@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinematica</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet"/>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-base-200">
+
+<div class="card w-96 bg-base-100 shadow-xl">
+    <div class="card-body">
+        <h2 class="text-center text-2xl font-bold">🎬 Cinematica</h2>
+
+        <button onclick="guest()" class="btn btn-primary w-full">
+            Войти как гость
+        </button>
+
+        <div class="divider">или</div>
+
+        <input id="code" type="password" placeholder="Код создателя"
+               class="input input-bordered w-full"/>
+
+        <button onclick="creator()" class="btn btn-secondary w-full">
+            Войти как создатель
+        </button>
+    </div>
+</div>
+
+<script>
+function guest(){
+    localStorage.setItem("role","guest");
+    location.href="app.html";
+}
+
+function creator(){
+    if(document.getElementById("code").value==="neodrip"){
+        localStorage.setItem("role","creator");
+        location.href="app.html";
+    } else {
+        alert("Неверный код");
+    }
+}
+</script>
+
+</body>
+</html>
